@@ -7,6 +7,7 @@
     if (!menuButton || !menuPanel) return;
     menuButton.setAttribute("aria-expanded", String(open));
     menuPanel.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-is-open", open);
   }
 
   if (menuButton && menuPanel) {
@@ -37,6 +38,26 @@
       link.setAttribute("aria-current", "page");
     }
   });
+
+  const tocLinks = Array.from(document.querySelectorAll("[data-toc] a[href^='#']"));
+  if ("IntersectionObserver" in window && tocLinks.length) {
+    const tocTargets = tocLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        tocLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${visible.target.id}`);
+        });
+      },
+      { rootMargin: "-18% 0px -70% 0px", threshold: [0.05, 0.2, 0.5] }
+    );
+    tocTargets.forEach((target) => observer.observe(target));
+  }
 
   const escapeHtml = (value) =>
     String(value ?? "")

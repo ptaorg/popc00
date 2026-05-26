@@ -204,6 +204,16 @@ input {
   display: block;
 }
 
+body.menu-is-open {
+  overflow: hidden;
+}
+
+[data-toc] a.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
 .menu-grid {
   max-width: var(--max);
   margin: 0 auto;
@@ -1991,5 +2001,405 @@ main {
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+/* Handbook / guideline components integrated from reference board UI */
+.lead-block {
+  margin: 0 0 28px;
+  padding: 26px 30px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #0d2044 0%, #16416f 100%);
+  color: #fff;
+}
+
+.lead-block-label,
+.chapter-label {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.lead-block-label {
+  color: #f8d66d;
+}
+
+.lead-block h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.45;
+}
+
+.lead-block p {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chapter-label {
+  padding: 5px 12px;
+  border-radius: 6px 6px 0 0;
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.law-cite {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid #c9c4ec;
+  border-left: 5px solid #6257a8;
+  border-radius: var(--radius);
+  background: #f5f3ff;
+  color: #292547;
+}
+
+.law-cite-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #4b3e91;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.law-badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #6257a8;
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.law-cite a {
+  display: inline-flex;
+  margin-top: 6px;
+  color: #214f91;
+  font-weight: 700;
+}
+
+.alert {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: var(--radius);
+  border-left: 5px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.alert-title {
+  margin-bottom: 4px;
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.alert-text {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.alert.warning {
+  border-left-color: #b67516;
+  background: #fff7df;
+}
+
+.alert.warning .alert-title {
+  color: #8a570e;
+}
+
+.alert.info {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.alert.success {
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+
+.alert.danger {
+  border-left-color: var(--danger);
+  background: #fff0ed;
+}
+
+.check-box,
+.form-example,
+.issue-card,
+.guideline-card {
+  border-radius: var(--radius);
+}
+
+.check-box {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.check-box h3,
+.form-example h3 {
+  margin: 0 0 10px;
+  color: var(--accent-strong);
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding: 8px 0 8px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist li:last-child {
+  border-bottom: 0;
+}
+
+.checklist li::before {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  content: "□";
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.issue-card {
+  margin: 18px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.issue-card-head {
+  padding: 11px 16px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-weight: 800;
+}
+
+.issue-card-body {
+  padding: 16px;
+}
+
+.issue-card-point {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.scope-diagram {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.scope-diagram div {
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.scope-diagram strong,
+.scope-diagram span {
+  display: block;
+}
+
+.scope-diagram p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+}
+
+.document-table,
+.risk-table {
+  width: 100%;
+  margin: 18px 0;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.document-table th,
+.document-table td,
+.risk-table th,
+.risk-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.document-table th,
+.risk-table th {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.policy-list {
+  counter-reset: policy;
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+
+.policy-list li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.policy-list li::before {
+  counter-increment: policy;
+  content: counter(policy);
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.guideline-card {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin: 26px 0;
+  padding: 26px 30px;
+  background: linear-gradient(135deg, #0d2044 0%, #1a5fb4 100%);
+  color: #fff;
+}
+
+.guideline-card-body {
+  flex: 1;
+  min-width: 220px;
+}
+
+.guideline-card-label {
+  margin-bottom: 6px;
+  color: #f8d66d;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.guideline-card-title {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.guideline-card-desc {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.guideline-card-btn {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--accent-strong);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.form-example {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px dashed var(--border);
+  background: #fff;
+}
+
+.qa-list {
+  display: grid;
+  gap: 12px;
+}
+
+.qa-box details,
+details.qa-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+details.qa-box summary {
+  cursor: pointer;
+  padding: 13px 16px;
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+details.qa-box p {
+  margin: 0;
+  padding: 0 16px 16px;
+}
+
+.japan-map.region-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+
+.japan-map.region-map a {
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #eef7fb, #fff);
+  text-decoration: none;
+}
+
+.japan-map.region-map strong,
+.japan-map.region-map span {
+  display: block;
+}
+
+.japan-map.region-map span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .scope-diagram,
+  .japan-map.region-map {
+    grid-template-columns: 1fr;
+  }
+
+  .guideline-card {
+    padding: 22px;
+  }
+
+  .document-table,
+  .risk-table {
+    display: block;
+    overflow-x: auto;
   }
 }
